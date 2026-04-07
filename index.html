@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance Percentage Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 22px;
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 20px;
+      background-color: #f5f5f5;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 30px;
+    }
+
+    .formula {
+      background-color: #fff3cd;
+      border: 2px solid #ffc107;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 40px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    select {
+      font-size: 22px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 2px solid #999;
+      margin-bottom: 30px;
+      width: 250px;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 12px 40px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 40px;
+      font-size: 32px;
+    }
+
+    .low {
+      color: red;
+      font-weight: bold;
+    }
+
+    .good {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📋 Attendance Calculator</h1>
+
+  <div class="formula">
+    (Lectures Attended ÷ Total Lectures) × 100 = Attendance %
+  </div>
+
+  <label for="attended">Lectures Attended:</label>
+  <select id="attended">
+    <option value="">-- Select --</option>
+  </select>
+
+  <br>
+
+  <label for="total">Total Lectures:</label>
+  <select id="total">
+    <option value="">-- Select --</option>
+  </select>
+
+  <br>
+
+  <button onclick="calculate()">CALCULATE</button>
+
+  <div id="result"></div>
+
+  <script>
+    // Populate dropdowns 1 to 200
+    const attendedSelect = document.getElementById("attended");
+    const totalSelect = document.getElementById("total");
+
+    for (let i = 1; i <= 200; i++) {
+      attendedSelect.innerHTML += `<option value="${i}">${i}</option>`;
+      totalSelect.innerHTML += `<option value="${i}">${i}</option>`;
+    }
+
+    function calculate() {
+      const attended = parseInt(document.getElementById("attended").value);
+      const total = parseInt(document.getElementById("total").value);
+      const resultDiv = document.getElementById("result");
+
+      if (!attended || !total) {
+        resultDiv.innerHTML = `<span style="color: orange;">⚠️ Please select both values.</span>`;
+        return;
+      }
+
+      if (attended > total) {
+        resultDiv.innerHTML = `<span style="color: orange;">⚠️ Attended lectures cannot exceed total lectures.</span>`;
+        return;
+      }
+
+      const percentage = (attended / total) * 100;
+
+      if (percentage < 75) {
+        resultDiv.innerHTML = `<span class="low">⚠️ Your Attendance: ${percentage.toFixed(2)}% — Below 75%! Improve attendance.</span>`;
+      } else {
+        resultDiv.innerHTML = `<span class="good">✅ Your Attendance: ${percentage.toFixed(2)}% — Great! You're on track.</span>`;
+      }
+    }
+  </script>
+
+</body>
+</html>
